@@ -1,0 +1,513 @@
+--
+--CREATE TABLE DEPT_01
+--       (DEPT_01 NUMBER(2) CONSTRAINT PK_DEPT_01 PRIMARY KEY,
+--    DNAME VARCHAR2(14) ,
+--    LOC VARCHAR2(13) ) ;
+--
+--INSERT INTO DEPT_01 VALUES
+--    (10,'ACCOUNTING','NEW YORK');
+--INSERT INTO DEPT_01 VALUES (20,'RESEARCH','DALLAS');
+--INSERT INTO DEPT_01 VALUES
+--    (30,'SALES','CHICAGO');
+--INSERT INTO DEPT_01 VALUES
+--    (40,'OPERATIONS','BOSTON');
+--select* from DEPT_01;
+--
+--CREATE TABLE EMP
+--       (EMPNO NUMBER(4) ,
+--    ENAME VARCHAR2(10),
+--    JOB VARCHAR2(9),
+--    MGR NUMBER(4),
+--    HIREDATE DATE,
+--    SAL NUMBER(7,2),
+--    COMM NUMBER(7,2),
+--    DEPTNO NUMBER(2)) ;
+--
+--
+--INSERT INTO EMP VALUES
+--(7369,'SMITH','CLERK',7902,to_date('17-12-1980','dd-mm-yyyy'),800,NULL,20);
+--INSERT INTO EMP VALUES
+--(7499,'ALLEN','SALESMAN',7698,to_date('20-2-1981','dd-mm-yyyy'),1600,300,30);
+--INSERT INTO EMP VALUES
+--(7521,'WARD','SALESMAN',7698,to_date('22-2-1981','dd-mm-yyyy'),1250,500,30);
+--INSERT INTO EMP VALUES
+--(7566,'JONES','MANAGER',7839,to_date('2-4-1981','dd-mm-yyyy'),2975,NULL,20);
+--INSERT INTO EMP VALUES
+--(7654,'MARTIN','SALESMAN',7698,to_date('28-9-1981','dd-mm-yyyy'),1250,1400,30);
+--INSERT INTO EMP VALUES
+--(7698,'BLAKE','MANAGER',7839,to_date('1-5-1981','dd-mm-yyyy'),2850,NULL,30);
+--INSERT INTO EMP VALUES
+--(7782,'CLARK','MANAGER',7839,to_date('9-6-1981','dd-mm-yyyy'),2450,NULL,10);
+--INSERT INTO EMP VALUES
+--(7788,'SCOTT','ANALYST',7566,to_date('13-JUL-87','dd-mm-rr')-85,3000,NULL,20);
+--INSERT INTO EMP VALUES
+--(7839,'KING','PRESIDENT',NULL,to_date('17-11-1981','dd-mm-yyyy'),5000,NULL,10);
+--INSERT INTO EMP VALUES
+--(7844,'TURNER','SALESMAN',7698,to_date('8-9-1981','dd-mm-yyyy'),1500,0,30);
+--INSERT INTO EMP VALUES
+--(7876,'ADAMS','CLERK',7788,to_date('13-JUL-87', 'dd-mm-rr')-51,1100,NULL,20);
+--INSERT INTO EMP VALUES
+--(7900,'JAMES','CLERK',7698,to_date('3-12-1981','dd-mm-yyyy'),950,NULL,30);
+--INSERT INTO EMP VALUES
+--(7902,'FORD','ANALYST',7566,to_date('3-12-1981','dd-mm-yyyy'),3000,NULL,20);
+--INSERT INTO EMP VALUES
+--(7934,'MILLER','CLERK',7782,to_date('23-1-1982','dd-mm-yyyy'),1300,NULL,10);
+--commit;
+--
+--select * from emp;
+--
+--CREATE TABLE SALGRADE1
+--      ( GRADE NUMBER,
+--    LOSAL NUMBER,
+--    HISAL NUMBER );
+--
+--INSERT INTO SALGRADE1 VALUES (1,700,1200);
+--INSERT INTO SALGRADE1 VALUES (2,1201,1400);
+--INSERT INTO SALGRADE1 VALUES (3,1401,2000);
+--INSERT INTO SALGRADE1 VALUES (4,2001,3000);
+--INSERT INTO SALGRADE1 VALUES (5,3001,9999);
+--select * from salgrade1;
+--
+---------N^TH RANK---
+--select  * from emp1;
+--select * from(select emp1.*,dense_rank() over(order by sal desc) 
+--as rank from emp1) where rank = 2;
+--select * from (select emp1.*, dense_rank() over (partition by deptno order by sal desc) 
+--as rank from emp1) where rank =1;
+--select * from (select emp1.*, dense_rank() over (partition by deptno order by sal desc) 
+--as rank from emp1) where rank ='&N';
+--
+----------LIKE OPERATOR,,,,A%-STARTING,%A -ENDING---
+--select ename from emp1 where ename like 'A%';
+--select ename from emp1 where ename like '%A%';
+--select ename from emp1 where ename like '_L%';
+--select ename from emp1 where length (ENAME) =5;
+--
+--commit;
+--------------------JOINS
+--select * from emp1;
+--select * from dept;
+--select e.empno,e.ename,e.sal,d.dname,d.loc
+--from emp1 e ,dept d
+--where e.deptno=d.deptno;
+---------------------
+-------COMBINIG ALL COLUMS FROM TWO OR MULTIPLE TABLES--
+--SELECT EMP1.*,DEPT.*
+--FROM  EMP1,DEPT
+--WHERE EMP1.DEPTNO=DEPT.DEPTNO;
+---------OR----E  D TABLE ALIYAS NAME--
+--SELECT E.*,D.*
+--FROM EMP1 E,DEPT D
+--WHERE E.DEPTNO=D.DEPTNO;
+--SELECT * FROM EMP1;
+--SELECT  ROWNUM ROLLNUM, EMP1.* FROM EMP1;
+--
+-------SUBSTR 
+--SYNTAX: SUBSTR('CN',STARTPOINT,REQUIRED LENGTH) AS FROM DUAL;
+--DAFEDAR----DAR
+--SELECT SUBSTR('DAFEDAR',5,3)FROM DUAL;---DAR
+-------INSTR
+--SYNTAX:INSTR('CN',START POINT,SEARCH PIONT,'OCCURANCE') FROM DUAL;
+--------
+--SUBSTR,,INSTR  ASIF@GMAIL.COM= ASIF GMAIL COM
+--SELECT SUBSTR ('ASIF@GMAIL.COM',1, INSTR('ASIF@GMAIL.COM','@')-1) U_NAME FROM DUAL;--ASIF
+--SELECT SUBSTR('ASIF@GMAIL.COM',INSTR ('ASIF@GMAIL.COM','@')+1,
+--INSTR('ASIF@GMAIL.COM','.')-1-INSTR('ASIF@GMAIL.COM','@')) SPROVIDER FROM DUAL;--GMAIL
+--SELECT SUBSTR ('ASIF@GMAIL.COM', INSTR('ASIF@GMAIL.COM','.')+1) DOMAIN FROM DUAL;--COM
+------
+--SELECT SUBSTR ('ASIF@GMAIL.COM',1, INSTR('ASIF@GMAIL.COM','@')-1) UNAME,SUBSTR('ASIF@GMAIL.COM',INSTR ('ASIF@GMAIL.COM','@')+1,
+--INSTR('ASIF@GMAIL.COM','.')-1-INSTR('ASIF@GMAIL.COM','@')) SPROVIDER,
+--SUBSTR ('ASIF@GMAIL.COM', INSTR('ASIF@GMAIL.COM','.')+1) DOMAIN FROM DUAL;
+--------
+------PADDING LPAD,,RPAD-
+--SYNTAX('CN',TOTAL LENGTH,REQ CHARACTER)FROM DUAL;
+--SELECT LPAD('ASIF',8,'$')FROM DUAL;
+--SELECT RPAD('ASIF',8,'$')FROM DUAL;
+--
+--------FIND YOUR AGE?
+--SELECT ROUND(MONTHS_BETWEEN(SYSDATE,'25-05-1993')/12 )AGE FROM DUAL;
+--
+------REPLACE
+--SELECT REPLACE('DAFEDAT','T','R') REPLACE FROM DUAL;
+--SELECT REPLACE('INDIA IS GREAT','BEST','GREAT') REPLACE FROM DUAL;
+---------TRANSLATE
+--SELECT TRANSLATE('RAM','M','J') TRANSLATE FROM DUAL;
+--------LENGTH
+--SELECT LENGTH('ASIFDAFEDAR') SIZE1 FROM DUAL;
+--SELECT LENGTH('ABCDEFGHIJKLMNOPQRSTUVWXYZ') SIZE1 FROM DUAL;
+-----FIND THE REPEATED CHARACTER
+--SELECT LENGTH(REPLACE('ASIFAHMED','A')) LENGTH FROM DUAL;
+--COMMIT;
+------HOW TO FIND DUPLICATE-- 
+--SELECT * FROM EMP1;
+--SELECT SAL, COUNT(*) FROM emp1 GROUP BY SAL HAVING COUNT(*)>1;
+--SELECT DEPTNO, COUNT(*) FROM emp1 GROUP BY DEPTNO HAVING COUNT(*)>1;
+--SELECT * FROM (FROM emp1.*,DENSE_RANK() OVER (ORDAR BY SAL DESC)
+-- AS RANK FROM EMP1)WHERE RANK = 2;
+-- select * from (select emp1.*, dense_rank() over (partition by deptno order by sal desc) 
+-- as rank from emp1 ) where rank=2;
+-- select * from (select emp1.*, dense_rank() over (partition by deptno order by sal desc) 
+--as rank from emp1) where rank =1;
+--select * from(select emp1.*, dense_rank() over (partition by deptno order by sal desc)
+--rank from emp1) where rank='&n';
+--------combining colums
+--select emp1.*,dept.*
+--from emp1,dept
+--where emp1.deptno=dept.deptno;
+------or aliyas--
+--select e.*,d.*
+--from emp1 e,dept d
+--where e.deptno=d.deptno;
+------find the deptno wise max sal by using group by--
+--select deptno,max(sal) as maxsal from emp1 group by deptno;
+------find the deptno wise max sal by using group by in asc order--
+--select deptno,max(sal) as maxsal from emp1 group by deptno order by max(sal) desc;
+--select deptno,sum(sal) as maxsal from emp1 group by deptno order by sum(sal) desc;
+--select deptno,round(avg(sal)) as maxsal from emp1 group by deptno 
+--order by avg(sal) desc;
+------backup table or duplicate table--
+--create table emp_01 as select * from emp1;
+--select * from emp1;
+--desc emp1;
+--commit;
+--create table asifemp as select * from emp1 where 1=0;
+--select * from asifemp;
+--insert into asifemp select *from emp1;
+--truncate table asifemp;
+--insert into asifemp select *from emp1;
+--SELECT EMP1.*,DEPT.*
+--FROM EMP1,DEPT
+--WHERE EMP1.DEPTNO=DEPT.DEPTNO;
+---------asif.dafedar@gmail.com-----first_name  last_name  domain---
+--
+--select substr('asif.dafedar@gmail.com',1, instr('asif.dafedar@gmail.com','.')-1)
+--first_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,1)+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1) 
+--L_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1) domain FROM DUAL;
+-------DAFEDAR.ASIF@GMAIL.COM----FN  LN  DM--
+--SELECT SUBSTR('DAFEDAR.ASIF@GMAIL.COM',1,INSTR('DAFEDAR.ASIF@GMAIL.COM','.')-1)
+--FIRST_N,
+--SUBSTR('DAFEDAR.ASIF@GMAIL.COM',INSTR('DAFEDAR.ASIF@GMAIL.COM','.')+1,
+--INSTR('DAFEDAR.ASIF@GMAIL.COM','@')-INSTR('DAFEDAR.ASIF@GMAIL.COM','.')-1)
+--L_NAME,
+--SUBSTR('DAFEDAR.ASIF@GMAIL.COM',INSTR('DAFEDAR.ASIF@GMAIL.COM','.',1,2)+1)
+--DOMAIM FROM DUAL;
+--COMMIT;-----------------------
+--select * from (select emp1.*,dense_rank() over (partition by deptno order by sal)
+--as rank from emp1)where rank=2;
+--select deptno,min(sal) as sum_sal from emp1 group by deptno order by min(sal)desc;
+-------------------------------
+--select e.*,d.*
+--from  emp1 e,dept d
+--where e.deptno=d.deptno;
+------
+--select emp1.*,dept.*
+--from emp1 ,dept 
+--where emp1.deptno=dept.deptno;
+--select * 
+--from emp1
+--where comm is  null;
+--select nvl(comm,500) from emp1;
+--select* from emp1;
+--select substr('asif.dafedar@gmail.com',1,instr('asif.dafedar@gmail.com','.')-1) as first_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.')+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1) as  last_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1) as domain from dual;
+------
+--select round(months_between (sysdate,'27-07-2000')/12) age from dual;
+--
+--select sal, count(*)
+--from emp1
+--group by sal
+--having count (*)>1;
+--SELECT JOB,COUNT(*)
+--FROM EMP1
+--GROUP BY JOB
+--HAVING COUNT(*)>1;
+--------'AB CD EF'---
+--SELECT SUBSTR ('AB CD EF',1,INSTR('AB CD EF',' ')-1) AS F_L,
+--SUBSTR ('AB CD EF',INSTR('AB CD EF',' ',1,1)+1,
+--INSTR('AB CD EF',' ',1,2)-INSTR('AB CD EF',' ')-1) M_L,
+--SUBSTR('AB CD EF',INSTR('AB CD EF',' ',1,2)+1) L_L FROM DUAL;
+--------'1,2.3'  ----1  2   3---
+--SELECT SUBSTR('1,2.3',1,INSTR('1,2.3',',')-1) FST,
+--SUBSTR('1,2.3',INSTR('1,2.3',',')+1,
+--INSTR('1,2.3','.')-INSTR('1,2.3',',')-1)AS MDL,
+--SUBSTR('1,2.3',INSTR('1,2.3','.')+1) AS LST FROM DUAL;
+--COMMIT;
+-------'ASIFAHMED SULTANSHA DAFEDAR'---
+--SELECT SUBSTR('ASIFAHMED SULTANSHA DAFEDAR',1,
+--INSTR('ASIFAHMED SULTANSHA DAFEDAR',' ')-1) F_NAME,
+--SUBSTR('ASIFAHMED SULTANSHA DAFEDAR',INSTR('ASIFAHMED SULTANSHA DAFEDAR',' ',1,1)+1,
+--INSTR('ASIFAHMED SULTANSHA DAFEDAR',' ',1,2)-INSTR('ASIFAHMED SULTANSHA DAFEDAR',' ')-1)
+--M_NAME,
+--SUBSTR('ASIFAHMED SULTANSHA DAFEDAR',INSTR('ASIFAHMED SULTANSHA DAFEDAR',' ',1,2)+1) 
+--L_NAME FROM DUAL;
+--commit;
+--select translate('anand samboji','a','t') r_place from dual;
+-------'asif.dafedar@gmail.com'---fname lname sp--
+--select substr('asif.dafedar@gmail.com',1,instr('asif.dafedar@gmail.com','.')-1) 
+--r_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.')+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1)
+--l_name,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','@')+1,
+--instr('asif.dafedar@gmail.com','.',1,2)-instr('asif.dafedar@gmail.com','@')-1) 
+--sprod,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1) 
+--domain from dual;
+-------'asif.dafedar@gmail.com'
+--select substr('asif.dafedar@gmail.com',1,instr('asif.dafedar@gmail.com','.')-1)
+--f_name from dual;
+--select substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.')+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1) l_name
+--from dual;
+--select substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','@')+1,
+--instr('asif.dafedar@gmail.com','.',1,2)-instr('asif.dafedar@gmail.com','@')-1) 
+--s_provd from dual;
+--select substr ('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1)
+--domain from dual;
+--commit;
+--
+--
+--
+--
+--
+--
+--select * from emp1; 
+--select m.ename as mgr_name,count(*)as tot_employees 
+--from emp1 e inner join emp1 m
+--on m.empno=e.mgr
+--group by m.ename;
+--
+--m--aliyas name for mgr row
+--e--aliyas name for emp rew
+--group by (m.ename)--group the employees under each manager 
+--after grouping, count(*) count the tot employees
+-------
+--select max(sal) from emp;---max sal--
+--select max (sal)from emp where sal<(select max(sal)from emp);----2nd max sal--
+--
+--select deptno, count(*)----dept count--
+--from emp
+--group by deptno;
+--select deptno,count(*) ---more then dept count--
+--from emp
+--group by deptno
+--having count(*)>5;
+-- select e.ename,d.dname ----dept wise emp name
+-- from emp e join dept d
+-- on e.deptno=d.deptno;
+--commit;
+-----'anand.samboji@gmail.com'---
+--select substr('anand.samboji@gmail.com',1,instr('anand.samboji@gmail.com','.')-1) f_name,
+--substr('anand.samboji@gmail.com',instr('anand.samboji@gmail.com','.',1,1)+1,
+--instr('anand.samboji@gmail.com','@')-instr('anand.samboji@gmail.com','.')-1) l_name,
+--substr('anand.samboji@gmail.com',instr('anand.samboji@gmail.com','@')+1,
+--instr('anand.samboji@gmail.com','.',1,2)-instr('anand.samboji@gmail.com','@')-1)s_pro,
+--substr('anand.samboji@gmail.com',instr('anand.samboji@gmail.com','.',1,2)+1) domain from dual;
+--commit;
+-------'786,786.786'---
+--select substr('786,786.786',1,instr('786,786.786',',')-1) F_n,
+--substr('786,786.786',instr('786,786.786',',')+1,
+--instr('786,786.786','.')-instr('786,786.786',',')-1) M_N,
+--substr('786,786.786',instr('786,786.786','.')+1) L_N from dual;
+--commit;
+------'AB CD EF'----
+--select substr('AB CD EF',1,instr('AB CD EF',' ')-1) A_B,
+--substr('AB CD EF',instr('AB CD EF',' ',1,1)+1,
+--instr('AB CD EF',' ',1,2)-instr('AB CD EF',' ')-1) B_C,
+--substr('AB CD EF',instr('AB CD EF',' ',1,2)+1) C_D from dual;
+--commit;
+-----'ANAND SURESH SAMBOJI'---
+--select substr('ANAND SURESH SAMBOJI',1,instr('ANAND SURESH SAMBOJI',' ',1,1)-1) F_N,
+--substr('ANAND SURESH SAMBOJI',instr('ANAND SURESH SAMBOJI',' ',1,1)+1,
+--instr('ANAND SURESH SAMBOJI',' ',1,2)-instr('ANAND SURESH SAMBOJI',' ')-1) M_N,
+--substr('ANAND SURESH SAMBOJI',instr('ANAND SURESH SAMBOJI',' ',1,2)+1) L_N from dual;
+--
+--select e.ename,d.dname
+--from emp e join dept d
+--on e.deptno=d.deptno;
+--
+--select job, count(*)
+--from emp
+--group by job
+--having count(*)>1;
+--
+--select deptno,count(*)
+--from emp
+--group by deptno
+--having count(*)>2;
+--------'a b c'---
+--select substr('a b c',1,instr('a b c',' ')-1) a,
+--substr('a b c',instr('a b c',' ',1,1)+1,instr('a b c',' ',1,2)-instr('a b c',' ')-1)b,
+--substr('a b c',instr('a b c',' ',1,2)+1) c from dual;
+-------
+--select e.ename,d.dname
+--from emp e join dept d
+--on e.deptno=d.deptno;
+--select max(sal) from emp;
+--select max(sal) from emp where sal< (select max(sal) from emp);-- 2nd h_sal
+------dense_rank find nth sal ---
+--select * from (select emp.*,dense_rank() over(order by sal desc) as rank from emp) where rank='&n';
+--select e.*,d.*
+--from emp e,dept d
+--where e.deptno=d.deptno;
+-------
+--select deptno,count(*)
+--from emp
+--group by deptno;
+-----
+--select sal,count(*)
+--from emp1
+--group by sal
+--having count(*)>1
+--
+--
+----- to find dup---
+--select deptno, count(*)
+--from emp
+--group by deptno
+--having count(*)>1;
+-----
+--------'ab cd ed'--
+--select substr('ab cd ed',1,instr('ab cd ed',' ')-1) a_b,
+--substr('ab cd ed',instr('ab cd ed',' ',1,1)+1,
+--instr('ab cd ed',' ',1,2)-instr('ab cd ed',' ')-1) c_d,
+--substr('ab cd ed',instr('ab cd ed',' ',1,2)+1)e_d from dual;i
+-------
+--select * from emp1;
+--select sal,count(*)
+--from emp1
+--group by sal
+--having count(*)>1;
+--
+--select * from (select emp1.*,dense_rank() over(order by sal desc) as rank from emp1) where rank='3';
+-----------------------------joins--
+--select e.ename ,d.dname ----dept wise ename 
+--from emp1 e join dept d
+--on e.deptno=d.deptno;
+-------- sub query or nested query----
+--select * from emp1 a where (select count(distinct b.sal) from emp1 b where a.sal<=b.sal) in 3;
+--select * from emp1 where sal IN(select max(sal)from emp1);-----max sal with detail--
+--select (max(sal) from emp1;---IT WILL SHOWS ONLY MAX SAL---
+--select * from emp1 where sal in (select max(sal) from emp1);
+--select deptno, max(sal)  from emp1 group by deptno order by  max(sal)desc;
+--select * from (select emp1.*,dense_rank() over (partition by deptno order by sal desc)
+--as rank from emp1) where rank =2;
+--------------------msax sal---
+--select * from emp1;
+--select max(sal) from emp1; -----max sal only--
+--select * from emp1 where sal  in (select max(sal) from emp); -----max sal with all details
+--select max(sal) from emp1 where sal<(select max(sal) from emp1);----only 2nd max sal
+--select max (sal)from emp1 where sal not in (select max (sal)from emp1); ---- only 2nd max sal
+--select * from emp1 a where (select count(distinct b.sal) from emp1 b 
+--where a.sal<=b.sal) in 1;---- 12,3,4,5 Nth sal with detail---
+--select * from emp1 a where (select count (distinct b.sal) from emp1 b where a.sal<=b.sal)in 2;
+--select deptno, max(sal)  from emp1 group by deptno order by  max(sal)desc;---dept wise max sal
+-------
+--select max(sal)from emp1;
+----find the employee detail who is getting highest sal form emp table--
+--select* from emp1 where sal in (select max(sal) from emp1);
+----find  the employee detail who getting 2nd max sal from emp--
+--select max(sal) from emp where sal < (select max(sal) from emp);
+--select * from emp1 a where (select count(distinct b.sal) from emp1 b where a.sal<=b.sal) in 2;
+------
+----------'asif.dafedar@gmail.com'-----
+--select substr('asif.dafedar@gmail.com',1,instr('asif.dafedar@gmail.com','.')-1) F_N,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,1)+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1) L_N,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','@')+1,
+--instr('asif.dafedar@gmail.com','.',1,2)-instr('asif.dafedar@gmail.com','@')-1)S_PRDR,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1) domain from dual;
+------'asif.dafedar@gmail.com'---F_N  L_N  domain---
+--select substr('asif.dafedar@gmail.com',1,instr('asif.dafedar@gmail.com','.')-1) F_N,
+--substr ('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.')+1,
+--instr('asif.dafedar@gmail.com','@')-instr('asif.dafedar@gmail.com','.')-1) L_N,
+--substr('asif.dafedar@gmail.com',instr('asif.dafedar@gmail.com','.',1,2)+1) domain from dual;
+-------
+------'1,2.3'--
+--select substr('1,2.3',1,instr('1,2.3',',')-1) F_NU,
+--substr('1,2.3',instr('1,2.3',',')+1,instr('1,2.3','.')-instr('1,2.3',',')-1) M_NU,
+--substr('1,2.3',instr('1,2.3','.')+1) L_NU from dual;
+------'faizan tousif dafedar'----
+--select substr('faizan tousif dafedar',1,instr('faizan tousif dafedar',' ')-1) NAME,
+--substr('faizan tousif dafedar',instr('faizan tousif dafedar',' ',1,1)+1,
+--instr('faizan tousif dafedar',' ',1,2)-instr('faizan tousif dafedar',' ')-1) F_NAME,
+--substr('faizan tousif dafedar',instr('faizan tousif dafedar',' ',1,2)+1) S_NAME from dual;
+--------
+--select * from emp1 a where(select count(distinct(b.sal)) from emp1 b where a.sal<=b.sal) in 2;
+--select * from (select emp1.*,dense_rank() over(partition by deptno 
+--order by sal desc) 
+--as rank from emp1) where rank=2;
+-------
+--select e.ename ,d.dname
+--from emp1 e join dept d
+--on e.deptno=d.deptno;
+----
+--select * from emp1;
+--select job,count(*)
+--from emp1
+--group by job
+--having count(*)>1;
+--update emp1 set sal=800 where ename='SMITH';
+--COMMIT;
+--
+--select deptno,max(sal)from emp1 group by deptno order by max(sal) desc;
+--select* from (select emp1.*, dense_rank() over(order by sal desc) 
+--as rank from emp1) where rank=2;
+--select  * from (select emp1.*,row_number() over (order by sal desc) 
+--as recrd from emp1) where recrd=1;
+--select * from emp1;
+--select * from (select empno,ename,deptno, row_number() over 
+--(partition by ename,deptno order by sal) as row_num from emp1)t where row_num>1;
+--
+--select e.ename ,d.dname
+--from emp1 e join dept d 
+--on e.deptno=d.deptno;
+--
+--select e.ename ,d.dname
+--from emp1 e join dept d
+--on e.deptno=d.deptno;
+--
+--select max(sal)from emp1 where sal< (select max(sal)from emp1); ---2nd max sal
+-- select * from emp1 a where( select count( distinct(b.sal)) 
+-- from emp1 b where a.sal<=b.sal) in 2;-- employee details who getting nth sal--  
+--select empno,count(*)
+--from emp1
+--group by empno
+--having count(*)>1;
+-----
+--select e.*,d.*
+--from emp1 e join dept d
+--on e.deptno=d.deptno;
+--------
+-- select emp1.*,dept.*
+-- from emp1 join dept
+-- on emp1.deptno=dept.deptno;
+-- 
+-- select substr(empno ,1,2)||'**' msk from emp1;------ data masking-----
+-- 
+--select * from salgrade1;
+--select * from emp1 where sal in (select max(sal) from emp1);
+--select max(sal) from emp1 where sal< (select max(sal) from emp1);
+--select * from emp1 a where (select count(distinct (b.sal)) from emp1 b where a.sal<=b.sal) in 3;
+--select * from emp1;
+-------
+--
+--create table college (reg_no NUMBER (5),stname  varchar2 (15),loc VARCHAR2 (15),city VARCHAR2 (15),
+--email VARCHAR2(20)) ;  
+--select * from college;
+--INSERT into college values ('001', 'rahul','chikodi','athani' );
+--INSERT into college values ('002','anand','gadhingalj',' sankeshwar');
+--INSERT into college values ('003','asif','mudhol_road','jamkhandi');
+--INSERT into college values ('004','vinayak','ganesh_n','athani');
+--INSERT into college values ('005','kajal','ramnagar','nippani');
+--alter table college drop(email);
+--
+--select * from dept;
+--create user asif_defedar IDENTIFIED BY system;
+--grant all PRIVILEGES to  asif_defedar;
+--grant dbt  asif_defedar

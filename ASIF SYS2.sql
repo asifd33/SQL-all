@@ -1,0 +1,36 @@
+--create table school_1 (sid NUMBER (5),stname  varchar2 (15),loc VARCHAR2 (15),city VARCHAR2 (15),
+--email VARCHAR2(20)) ; 
+--select * from school_1;
+--INSERT into school_1 values ('001', 'rahul','chikodi','nippani' );
+--INSERT into school_1 values ('002','anand','gadhingalj',' sankeshwar');
+--INSERT into school_1 values ('003','asif','mudhol_road','jamkhandi');
+--INSERT into school_1 values ('004','vinayak','ganesh_n','athani');
+--INSERT into school_1 values ('005','kajal','ramnagar','nippani');
+--UPDATE school_1 set city='belgaum';
+--UPDATE school_1 set sid='chikodi' where stname='anand';
+--commit;
+--select * from school_1 ;
+--desc school_1;
+--commit;
+--select last_day(sysdate) from dual; 
+--select greatest (100,200,300) from dual;
+--select least (100,200,300) from dual;
+--select trunc (68763456,-5)from dual;
+--select trunc(40.9)from dual;
+--select sysdate+1 from dual;
+--select next_day(sysdate,'wednsday') from dual;
+--select sysdate+7 from dual;
+--select SUBSTR('oracle',2,3)from dual;
+--SELECT CONCAT ('ASIF','DAFEDAR')FROM DUAL;
+--SELECT ABS(-40)FROM DUAL;
+--SELECT SQRT (25)FROM DUAL;
+--SELECT POWER (2,5)FROM DUAL;
+--commit;
+--select substr('asif@gmail.com',1,instr('asif@gmail.com','@',1,1)-1) name, 
+--substr('asif@gmail.com',instr('asif@gmail.com','@')+1, 
+--instr('asif@gmail.com','.')-instr('asif@gmail.com','@')-1) servicep,
+--substr('asif@gmail.com',instr('asif@gmail.com','.')+1) domain from dual;
+--commit;
+-----
+--select * from emp;
+
